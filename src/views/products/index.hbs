@@ -1,16 +1,36 @@
-<h1>Products</h1>
+<section class="content-shell p-4 p-lg-5">
+  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+    <div>
+      <span class="section-eyebrow d-inline-block mb-2">Inventario</span>
+      <h1 class="h2 fw-bold mb-1">Productos</h1>
+      <p class="text-body-secondary mb-0">Explora el catálogo disponible y entra al detalle de cada producto.</p>
+    </div>
+    <a class="btn btn-primary px-4" href="/products/create">Nuevo producto</a>
+  </div>
 
-<a href="/products/create">+ New Product</a>
-
-{{#if products}}
-  <ul>
-    {{#each products}}
-      <li>
-        <a href="/products/{{id}}">{{name}}</a>
-        — ${{price}}
-      </li>
-    {{/each}}
-  </ul>
-{{else}}
-  <p>No hay productos disponibles.</p>
-{{/if}}
+  {{#if products}}
+    <div class="row g-4">
+      {{#each products}}
+        <div class="col-12 col-md-6 col-xl-4">
+          <article class="card product-card h-100 bg-white">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                <h2 class="h4 card-title mb-0">{{name}}</h2>
+                <span class="price-pill">${{price}}</span>
+              </div>
+              <p class="card-text text-body-secondary flex-grow-1">Producto registrado en el catálogo. Abre la vista de detalle para revisar su información completa.</p>
+              <a class="btn btn-outline-dark mt-3" href="/products/{{id}}">Ver detalle</a>
+            </div>
+          </article>
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="text-center py-5">
+      <span class="badge soft-badge mb-3">Sin registros</span>
+      <h2 class="h4 fw-bold">No hay productos disponibles.</h2>
+      <p class="text-body-secondary mb-4">Empieza creando el primero para poblar el catálogo.</p>
+      <a class="btn btn-primary px-4" href="/products/create">Crear producto</a>
+    </div>
+  {{/if}}
+</section>

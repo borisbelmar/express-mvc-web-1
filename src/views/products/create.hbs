@@ -1,19 +1,35 @@
-<a href="/products">← Back to list</a>
+<section class="content-shell p-4 p-lg-5 mx-auto" style="max-width: 840px;">
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+    <div>
+      <span class="section-eyebrow d-inline-block mb-2">Alta de producto</span>
+      <h1 class="h2 fw-bold mb-1">Nuevo producto</h1>
+      <p class="text-body-secondary mb-0">Completa la información principal para agregar un nuevo elemento al catálogo.</p>
+    </div>
+    <a class="btn btn-outline-dark" href="/products">Volver al listado</a>
+  </div>
 
-<h1>Nuevo Producto</h1>
+  <form action="/products" method="POST" class="row g-4">
+    <div class="col-12">
+      <label for="name" class="form-label fw-semibold">Nombre</label>
+      <input class="form-control form-control-lg" type="text" id="name" name="name" placeholder="Ej. Monitor 27 pulgadas" required>
+    </div>
 
-<form action="/products" method="POST">
-  <div>
-    <label for="name">Nombre:</label>
-    <input type="text" id="name" name="name" required>
-  </div>
-  <div>
-    <label for="description">Descripción:</label>
-    <textarea id="description" name="description" required></textarea>
-  </div>
-  <div>
-    <label for="price">Precio:</label>
-    <input type="number" id="price" name="price" step="0.01" required>
-  </div>
-  <button type="submit">Crear Producto</button>
-</form>
+    <div class="col-12">
+      <label for="description" class="form-label fw-semibold">Descripcion</label>
+      <textarea class="form-control" id="description" name="description" rows="5" placeholder="Resume las caracteristicas principales del producto" required></textarea>
+    </div>
+
+    <div class="col-12 col-md-6">
+      <label for="price" class="form-label fw-semibold">Precio</label>
+      <div class="input-group input-group-lg">
+        <span class="input-group-text">$</span>
+        <input class="form-control" type="number" id="price" name="price" step="0.01" min="0" placeholder="0.00" required>
+      </div>
+    </div>
+
+    <div class="col-12 d-flex flex-column flex-sm-row gap-3 pt-2">
+      <button class="btn btn-primary px-4" type="submit">Crear producto</button>
+      <a class="btn btn-outline-secondary px-4" href="/products">Cancelar</a>
+    </div>
+  </form>
+</section>

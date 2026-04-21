@@ -1,5 +1,37 @@
-<a href="/products">← Back to list</a>
+<section class="content-shell p-4 p-lg-5 mx-auto" style="max-width: 900px;">
+	<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-start gap-3 mb-4">
+		<div>
+			<span class="section-eyebrow d-inline-block mb-2">Detalle</span>
+			<h1 class="h2 fw-bold mb-2">{{product.name}}</h1>
+			<span class="price-pill d-inline-flex">${{product.price}}</span>
+		</div>
+		<a class="btn btn-outline-dark" href="/products">Volver al listado</a>
+	</div>
 
-<h1>{{product.name}}</h1>
-<p>{{product.description}}</p>
-<p>Price: ${{product.price}}</p>
+	<div class="row g-4">
+		<div class="col-12 col-lg-8">
+			<div class="card border-0 shadow-sm rounded-4 h-100">
+				<div class="card-body p-4">
+					<h2 class="h5 fw-bold mb-3">Descripcion</h2>
+					<p class="text-body-secondary mb-0">{{product.description}}</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-12 col-lg-4">
+			<div class="card border-0 shadow-sm rounded-4 h-100">
+				<div class="card-body p-4">
+					<h2 class="h5 fw-bold mb-3">Resumen</h2>
+					<div class="d-flex justify-content-between border-bottom pb-3 mb-3">
+						<span class="text-body-secondary">Precio</span>
+						<span class="fw-bold">${{product.price}}</span>
+					</div>
+					<div class="d-flex justify-content-between">
+						<span class="text-body-secondary">Nombre</span>
+						<span class="fw-semibold text-end ms-3">{{product.name}}</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
